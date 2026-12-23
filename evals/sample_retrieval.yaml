@@ -1,0 +1,13 @@
+# Tiny fixture-backed retrieval case. No AWS credentials required.
+# harbor-rag eval still uses data/eval/golden.json by default.
+name: sample_retrieval
+description: One-question smoke case so the evals/ tree is browseable.
+k: 4
+cases:
+  - id: sample-auth
+    question: How do production services authenticate to Harborline APIs?
+    relevant_docs:
+      - 02-authentication.md
+    must_include:
+      - client credentials
+      - Bearer

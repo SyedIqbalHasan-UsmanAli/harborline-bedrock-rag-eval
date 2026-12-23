@@ -43,12 +43,13 @@ The local index is intentional. You can study retrieval without standing up a pa
 ## Repository layout
 
 ```text
-config/                 default, vector-only, and keyword-only profiles
-data/corpus/            fictional Harborline markdown docs
-data/eval/golden.json   golden questions and expected documents
-src/harbor_rag/         pipeline, providers, CLI, and web UI
-tests/                  offline tests
-docs/EXTENSIONS.md      Knowledge Bases, ACLs, guardrails, CI gates
+config/                      model and retriever profiles (no AWS keys)
+data/corpus/                 fictional Harborline markdown docs
+data/eval/golden.json        default golden set for `harbor-rag eval`
+evals/                       extra YAML eval cases (browseable sample included)
+src/harbor_rag/              pipeline, retrieval, eval runners, CLI, web UI
+tests/                       offline tests
+docs/EXTENSIONS.md           Knowledge Bases, ACLs, guardrails, CI gates
 ```
 
 ## Learning plan
@@ -111,6 +112,8 @@ harbor-rag ask --json "What is the default sustained rate limit for the partner 
 harbor-rag eval --compare config/default.yaml config/vector-only.yaml
 pytest
 ```
+
+`harbor-rag eval` reads `data/eval/golden.json`. Additional YAML cases live in `evals/` (see `evals/sample_retrieval.yaml`) so you can browse a small case file in the tree without AWS credentials.
 
 Offline mode uses deterministic hashed embeddings, BM25, a local overlap reranker, and an extractive answerer. The numbers are stable enough for tests. They are not a substitute for Bedrock quality.
 
