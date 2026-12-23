@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harborline knowledge assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">Harborline API platform</p>
+      <h1>Internal knowledge assistant</h1>
+      <p class="lede">Ask a question, inspect retrieved chunks, and read the evaluation report. This sample defaults to offline mock mode.</p>
+    </div>
+    <div class="badges">
+      <span class="badge">mode: {{ mode }}</span>
+      <span class="badge">model: {{ chat_model }}</span>
+      <span class="badge {% if index_ready %}ok{% else %}warn{% endif %}">
+        index: {{ "ready" if index_ready else "missing" }}
+      </span>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Ask</h2>
+      <form id="ask-form">
+        <label for="question">Question</label>
+        <textarea id="question" name="question" rows="3" placeholder="Who owns the Payments API?">Who owns the Payments API?</textarea>
+        <div class="row">
+          <button type="submit">Ask</button>
+          <button type="button" id="eval-btn" class="secondary">Run evaluation</button>
+        </div>
+      </form>
+      <p id="status" class="status" hidden></p>
+    </section>
+
+    <section class="panel" id="answer-panel" hidden>
+      <h2>Answer</h2>
+      <p id="answer" class="answer"></p>
+      <h3>Citations</h3>
+      <ul id="citations"></ul>
+      <h3>Retrieved chunks</h3>
+      <div id="chunks"></div>
+      <p id="meta" class="meta"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Evaluation report</h2>
+      <div id="eval-summary">
+        {% if latest_summary %}
+        <table class="metrics">
+          <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Hit rate@k</td><td>{{ "%.3f"|format(latest_summary.hit_rate) }}</td></tr>
+            <tr><td>Recall@k</td><td>{{ "%.3f"|format(latest_summary.recall_at_k) }}</td></tr>
+            <tr><td>MRR</td><td>{{ "%.3f"|format(latest_summary.mrr) }}</td></tr>
+            <tr><td>Faithfulness</td><td>{{ "%.3f"|format(latest_summary.faithfulness) }}</td></tr>
+            <tr><td>Answer relevance</td><td>{{ "%.3f"|format(latest_summary.answer_relevance) }}</td></tr>
+            <tr><td>Must-include pass rate</td><td>{{ "%.3f"|format(latest_summary.must_include_pass_rate) }}</td></tr>
+            <tr><td>Latency p50 (ms)</td><td>{{ "%.1f"|format(latest_summary.latency_p50_ms) }}</td></tr>
+            <tr><td>Latency p95 (ms)</td><td>{{ "%.1f"|format(latest_summary.latency_p95_ms) }}</td></tr>
+            <tr><td>Input tokens</td><td>{{ latest_summary.input_tokens }}</td></tr>
+            <tr><td>Output tokens</td><td>{{ latest_summary.output_tokens }}</td></tr>
+            <tr><td>Embed tokens</td><td>{{ latest_summary.embed_tokens }}</td></tr>
+          </tbody>
+        </table>
+        {% elif latest_report %}
+        <p class="meta">A previous report is available. Run evaluation to refresh the summary.</p>
+        {% else %}
+        <p class="meta">Run evaluation to generate a report.</p>
+        {% endif %}
+      </div>
+      <details id="report-details" {% if not latest_report %}hidden{% endif %}>
+        <summary>Full markdown report</summary>
+        <pre id="report">{% if latest_report %}{{ latest_report }}{% endif %}</pre>
+      </details>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

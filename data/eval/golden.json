@@ -1,0 +1,78 @@
+{
+  "name": "harborline-golden-v1",
+  "description": "Golden questions for the fictional Harborline API platform knowledge assistant.",
+  "cases": [
+    {
+      "id": "q01",
+      "question": "How do production services authenticate to Harborline APIs?",
+      "relevant_docs": ["02-authentication.md"],
+      "must_include": ["client credentials", "Bearer"]
+    },
+    {
+      "id": "q02",
+      "question": "What is the default sustained rate limit for the partner tier?",
+      "relevant_docs": ["03-rate-limits.md"],
+      "must_include": ["120"]
+    },
+    {
+      "id": "q03",
+      "question": "How should a team ship a breaking API change?",
+      "relevant_docs": ["01-api-versioning.md"],
+      "must_include": ["Harbor-Version"]
+    },
+    {
+      "id": "q04",
+      "question": "Who owns the Payments API?",
+      "relevant_docs": ["05-ownership.md"],
+      "must_include": ["Ledger Guild"]
+    },
+    {
+      "id": "q05",
+      "question": "What are the first steps in a Harborline SEV-1 incident?",
+      "relevant_docs": ["04-incident-runbooks.md"],
+      "must_include": ["Harborline Status"]
+    },
+    {
+      "id": "q06",
+      "question": "Can Harborline keep two API versions running at the same time?",
+      "relevant_docs": ["01-api-versioning.md"],
+      "must_include": ["2025-09-01", "2026-03-01"]
+    },
+    {
+      "id": "q07",
+      "question": "What should the owning team do if a client secret is compromised?",
+      "relevant_docs": ["02-authentication.md"],
+      "must_include": ["15 minutes"]
+    },
+    {
+      "id": "q08",
+      "question": "What happens when a client exceeds the burst allowance?",
+      "relevant_docs": ["03-rate-limits.md"],
+      "must_include": ["429"]
+    },
+    {
+      "id": "q09",
+      "question": "Which team is on-call for the Identity Gateway?",
+      "relevant_docs": ["05-ownership.md"],
+      "must_include": ["Keystone"]
+    },
+    {
+      "id": "q10",
+      "question": "How long is the API deprecation window?",
+      "relevant_docs": ["01-api-versioning.md"],
+      "must_include": ["180"]
+    },
+    {
+      "id": "q11",
+      "question": "Which request header carries the Harborline API version?",
+      "relevant_docs": ["01-api-versioning.md"],
+      "must_include": ["Harbor-Version"]
+    },
+    {
+      "id": "q12",
+      "question": "What should a resource server do if token introspection is failing?",
+      "relevant_docs": ["02-authentication.md", "04-incident-runbooks.md"],
+      "must_include": ["fail closed"]
+    }
+  ]
+}

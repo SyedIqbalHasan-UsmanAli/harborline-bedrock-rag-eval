@@ -1,0 +1,45 @@
+# Default runtime. Offline mock mode needs no AWS account.
+# Switch to Bedrock with RAG_MODE=bedrock or: harbor-rag --mode bedrock ...
+mode: offline
+
+aws:
+  region: us-east-1
+
+models:
+  # Verified against Amazon Bedrock model cards (Dec 2026).
+  # Embeddings: InvokeModel. Chat/judge: Converse.
+  embedding: amazon.titan-embed-text-v2:0
+  embedding_dimensions: 1024
+  chat: amazon.nova-lite-v1:0
+  judge: amazon.nova-micro-v1:0
+  # Optional Bedrock rerank. us-east-1 supports Cohere Rerank 3.5.
+  rerank: cohere.rerank-v3-5:0
+
+chunking:
+  max_chars: 900
+  overlap_chars: 140
+
+retrieval:
+  top_k: 4
+  candidate_k: 12
+  hybrid: true
+  keyword_weight: 1.0
+  vector_weight: 1.0
+  rrf_k: 60
+  rerank: true
+  # local = lexical overlap reranker (works offline)
+  # bedrock = Amazon Bedrock Rerank API (requires model access)
+  rerank_backend: local
+
+generation:
+  temperature: 0.1
+  max_tokens: 700
+
+eval:
+  k: 4
+  golden_path: data/eval/golden.json
+
+paths:
+  corpus: data/corpus
+  index: data/index
+  reports: reports

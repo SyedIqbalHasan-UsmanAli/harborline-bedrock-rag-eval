@@ -1,0 +1,22 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+
+# Local runtime artifacts
+data/index/
+reports/*
+!reports/.gitkeep
+.env
+.DS_Store
+
+# Editor
+.idea/
+.vscode/
